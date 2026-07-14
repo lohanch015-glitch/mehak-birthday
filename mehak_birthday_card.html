@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday, Mehak</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#0c1f3f;
+    --navy:#173a6b;
+    --navy-soft:#5f7fa8;
+    --navy-mist:#c9d6e8;
+    --white:#ffffff;
+    --paper:#fbfcfe;
+    --gold:#c9a961;
+    --shadow: 0 30px 60px -25px rgba(12,31,63,0.35);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  html,body{
+    height:100%;
+    background:#0c1f3f;
+    font-family:'Poppins', sans-serif;
+    overflow:hidden;
+  }
+
+  .stage{
+    position:relative;
+    width:100%;
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+
+  .card-frame{
+    position:relative;
+    width:min(430px, 100vw);
+    height:min(764px, 100vh);
+    background:var(--paper);
+    border-radius:28px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+  }
+
+  /* ---------- ambient hearts ---------- */
+  .heart-field{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:1;
+  }
+  .heart{
+    position:absolute;
+    opacity:0.14;
+    color:var(--navy);
+    animation:float 9s ease-in-out infinite;
+  }
+  .heart svg{ width:100%; height:100%; display:block; }
+  @keyframes float{
+    0%,100%{ transform: translateY(0) rotate(-4deg); }
+    50%{ transform: translateY(-22px) rotate(4deg); }
+  }
+
+  /* ---------- sparkles ---------- */
+  .sparkle{
+    position:absolute;
+    width:6px; height:6px;
+    background:var(--gold);
+    border-radius:50%;
+    opacity:0;
+    animation:sparkle 2.6s ease-in-out infinite;
+    box-shadow:0 0 8px 1px rgba(201,169,97,0.8);
+    z-index:2;
+    pointer-events:none;
+  }
+  @keyframes sparkle{
+    0%{ opacity:0; transform:scale(0.3);}
+    45%{ opacity:1; transform:scale(1);}
+    100%{ opacity:0; transform:scale(0.3);}
+  }
+
+  /* ---------- pages ---------- */
+  .pages{
+    position:relative;
+    width:100%;
+    height:100%;
+    z-index:3;
+  }
+  .page{
+    position:absolute;
+    inset:0;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:44px 34px 78px;
+    opacity:0;
+    visibility:hidden;
+    transform:translateX(24px) scale(0.98);
+    transition:opacity .7s ease, transform .7s ease, visibility 0s linear .7s;
+  }
+  .page.active{
+    opacity:1;
+    visibility:visible;
+    transform:translateX(0) scale(1);
+    transition:opacity .7s ease, transform .7s ease, visibility 0s;
+  }
+  .page.exit-left{ transform:translateX(-24px) scale(0.98); }
+
+  .eyebrow{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:15px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--navy-soft);
+    margin-bottom:14px;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.15s;
+  }
+
+  .heading{
+    font-family:'Playfair Display', serif;
+    font-weight:700;
+    font-size:clamp(28px, 7vw, 38px);
+    line-height:1.15;
+    color:var(--navy-deep);
+    margin-bottom:22px;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.3s;
+  }
+  .heading .accent{ color:var(--gold); }
+
+  .divider{
+    width:54px;
+    height:2px;
+    background:linear-gradient(90deg, transparent, var(--navy-soft), transparent);
+    margin:0 auto 22px;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.4s;
+  }
+
+  .msg{
+    font-family:'Poppins', sans-serif;
+    font-weight:300;
+    font-size:15.5px;
+    line-height:1.85;
+    color:var(--navy);
+    max-width:320px;
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.55s;
+  }
+  .msg strong{ font-weight:500; color:var(--navy-deep); }
+  .msg + .msg{ margin-top:16px; }
+
+  .dua-box{
+    margin-top:20px;
+    padding:18px 20px;
+    border:1px solid rgba(23,58,107,0.18);
+    border-radius:14px;
+    background:rgba(23,58,107,0.04);
+    opacity:0;
+    animation:riseIn .8s ease forwards;
+    animation-delay:.75s;
+  }
+  .dua-label{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:14px;
+    color:var(--gold);
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:8px;
+  }
+
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  /* ---------- page 3 cake scene ---------- */
+  .cake-wrap{
+    position:relative;
+    width:150px;
+    height:150px;
+    margin-bottom:18px;
+    opacity:0;
+    animation:riseIn .9s ease forwards;
+    animation-delay:.2s;
+  }
+  .flame{
+    animation:flicker 1.4s ease-in-out infinite;
+    transform-origin:center bottom;
+  }
+  @keyframes flicker{
+    0%,100%{ transform:scale(1) rotate(0deg); }
+    50%{ transform:scale(1.15) rotate(-3deg); }
+  }
+
+  .final-name{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    color:var(--navy);
+  }
+
+  /* ---------- nav dots ---------- */
+  .dots{
+    position:absolute;
+    bottom:34px;
+    left:0; right:0;
+    display:flex;
+    justify-content:center;
+    gap:9px;
+    z-index:5;
+  }
+  .dot{
+    width:7px; height:7px;
+    border-radius:50%;
+    background:rgba(23,58,107,0.25);
+    transition:all .35s ease;
+    cursor:pointer;
+  }
+  .dot.active{
+    width:22px;
+    border-radius:5px;
+    background:var(--navy);
+  }
+
+  /* ---------- tap zones ---------- */
+  .tap-zone{
+    position:absolute;
+    top:0; bottom:60px;
+    width:32%;
+    z-index:4;
+    cursor:pointer;
+  }
+  .tap-zone.left{ left:0; }
+  .tap-zone.right{ right:0; }
+
+  .hint{
+    position:absolute;
+    bottom:56px;
+    left:0; right:0;
+    text-align:center;
+    font-family:'Poppins', sans-serif;
+    font-size:10.5px;
+    letter-spacing:0.12em;
+    text-transform:uppercase;
+    color:var(--navy-soft);
+    opacity:0.55;
+    z-index:5;
+    pointer-events:none;
+    animation:hintFade 2.4s ease-in-out infinite;
+  }
+  @keyframes hintFade{
+    0%,100%{ opacity:0.25; }
+    50%{ opacity:0.6; }
+  }
+  .page:not(.active) ~ .hint, .page3.active ~ .hint{ display:none; }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="card-frame" id="cardFrame">
+
+    <div class="heart-field" id="heartField"></div>
+
+    <div class="pages">
+
+      <!-- PAGE 1 -->
+      <section class="page page1 active" data-page="1">
+        <div class="eyebrow">A little something for</div>
+        <h1 class="heading">🎉 Happy Birthday,<br><span class="accent">Mehak</span>! 🎉</h1>
+        <div class="divider"></div>
+        <p class="msg">Today is all about celebrating someone truly wonderful.</p>
+        <p class="msg">Dear <strong>Mehak</strong>, may your birthday be filled with endless happiness, beautiful memories, genuine smiles, and countless moments of joy. You deserve all the love and success this world has to offer.</p>
+        <p class="msg">May this new year of your life bring peace, confidence, laughter, and every dream you've been wishing for.</p>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="page page2" data-page="2">
+        <div class="eyebrow">With love, always</div>
+        <h1 class="heading">💙 Best Wishes<br>&amp; <span class="accent">Prayers</span> 💙</h1>
+        <div class="divider"></div>
+        <p class="msg">Happy Birthday to my amazing friend!</p>
+        <p class="msg">Thank you for being such a kind, caring, and beautiful soul. I pray that every day of your life is brighter than the last.</p>
+        <div class="dua-box">
+          <div class="dua-label">Dua</div>
+          <p class="msg" style="margin:0; max-width:none;">May Allah bless you with good health, endless happiness, success in every step, a long and beautiful life, peace in your heart, and countless reasons to smile. May all your dreams come true and may Allah always protect you. Ameen. 🤲💙</p>
+        </div>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="page page3" data-page="3">
+        <div class="cake-wrap">
+          <svg viewBox="0 0 150 150" width="150" height="150">
+            <ellipse cx="75" cy="128" rx="52" ry="8" fill="#173a6b" opacity="0.08"/>
+            <!-- plate -->
+            <ellipse cx="75" cy="118" rx="44" ry="7" fill="#c9d6e8"/>
+            <!-- bottom tier -->
+            <rect x="35" y="88" width="80" height="30" rx="4" fill="#173a6b"/>
+            <rect x="35" y="88" width="80" height="6" fill="#ffffff" opacity="0.85"/>
+            <!-- top tier -->
+            <rect x="50" y="62" width="50" height="28" rx="4" fill="#0c1f3f"/>
+            <rect x="50" y="62" width="50" height="6" fill="#ffffff" opacity="0.85"/>
+            <!-- hearts on cake -->
+            <path d="M75 78 c-3-5-10-4-10 1c0 4 6 8 10 12c4-4 10-8 10-12c0-5-7-6-10-1z" fill="#c9a961"/>
+            <path d="M52 100 c-2-3-6-3-6 1c0 2.5 3.5 5 6 7.5c2.5-2.5 6-5 6-7.5c0-4-4-4-6-1z" fill="#ffffff" opacity="0.9"/>
+            <path d="M98 100 c-2-3-6-3-6 1c0 2.5 3.5 5 6 7.5c2.5-2.5 6-5 6-7.5c0-4-4-4-6-1z" fill="#ffffff" opacity="0.9"/>
+            <!-- candle -->
+            <rect x="71" y="42" width="8" height="20" rx="2" fill="#c9d6e8"/>
+            <g class="flame">
+              <path d="M75 30 c-4 5 -4 9 0 13 c4 -4 4 -8 0 -13z" fill="#c9a961"/>
+              <path d="M75 34 c-2 3 -2 5.5 0 8 c2 -2.5 2 -5 0 -8z" fill="#fff4d6"/>
+            </g>
+          </svg>
+        </div>
+        <h1 class="heading">🎂 Happy Birthday,<br><span class="final-name">Mehak</span>! 🎂</h1>
+        <div class="divider"></div>
+        <p class="msg">May your smile always shine as brightly as today.</p>
+        <p class="msg">Wishing you a year full of love, laughter, success, good health, unforgettable memories, and endless blessings.</p>
+        <p class="msg" style="margin-top:18px; font-family:'Playfair Display', serif; font-style:italic; font-weight:600; font-size:17px; color:var(--navy-deep);">Have the most amazing birthday ever! 💙✨</p>
+      </section>
+
+    </div>
+
+    <div class="tap-zone left" onclick="goTo(currentPage-1)"></div>
+    <div class="tap-zone right" onclick="goTo(currentPage+1)"></div>
+
+    <div class="dots">
+      <div class="dot active" data-idx="0" onclick="goTo(1)"></div>
+      <div class="dot" data-idx="1" onclick="goTo(2)"></div>
+      <div class="dot" data-idx="2" onclick="goTo(3)"></div>
+    </div>
+
+    <div class="hint">tap to continue →</div>
+
+  </div>
+</div>
+
+<script>
+  const totalPages = 3;
+  let currentPage = 1;
+  const pages = document.querySelectorAll('.page');
+  const dots = document.querySelectorAll('.dot');
+  const frame = document.getElementById('cardFrame');
+
+  function goTo(n){
+    if(n < 1 || n > totalPages || n === currentPage) return;
+    const dir = n > currentPage ? 1 : -1;
+    pages[currentPage-1].classList.remove('active');
+    pages[currentPage-1].classList.add(dir === 1 ? 'exit-left' : '');
+    setTimeout(()=>{ pages[currentPage-1].classList.remove('exit-left'); }, 720);
+    currentPage = n;
+    pages[currentPage-1].classList.add('active');
+    // restart entrance animations
+    const kids = pages[currentPage-1].querySelectorAll('.eyebrow,.heading,.divider,.msg,.dua-box,.cake-wrap');
+    kids.forEach(el=>{ el.style.animation='none'; el.offsetHeight; el.style.animation=''; });
+    dots.forEach((d,i)=> d.classList.toggle('active', i === currentPage-1));
+  }
+
+  // swipe support
+  let touchStartX = 0;
+  frame.addEventListener('touchstart', e=>{ touchStartX = e.changedTouches[0].screenX; });
+  frame.addEventListener('touchend', e=>{
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    if(Math.abs(dx) > 40){ dx < 0 ? goTo(currentPage+1) : goTo(currentPage-1); }
+  });
+
+  // ---------- ambient hearts generator ----------
+  const heartField = document.getElementById('heartField');
+  const heartSVG = (size, opacity) => `
+    <svg viewBox="0 0 32 29" xmlns="http://www.w3.org/2000/svg">
+      <path fill="currentColor" opacity="${opacity}" d="M16 29 C4 20 0 13 0 8 C0 3 4 0 8 0 C11 0 14 2 16 5 C18 2 21 0 24 0 C28 0 32 3 32 8 C32 13 28 20 16 29 Z"/>
+    </svg>`;
+
+  const heartPositions = [
+    {top:'6%', left:'10%', size:26, delay:'0s', dur:'8s'},
+    {top:'14%', left:'78%', size:18, delay:'1.2s', dur:'10s'},
+    {top:'28%', left:'4%', size:14, delay:'2s', dur:'7s'},
+    {top:'40%', left:'88%', size:22, delay:'.5s', dur:'9s'},
+    {top:'58%', left:'8%', size:20, delay:'1.8s', dur:'11s'},
+    {top:'70%', left:'82%', size:16, delay:'.9s', dur:'8.5s'},
+    {top:'85%', left:'14%', size:24, delay:'2.4s', dur:'9.5s'},
+    {top:'92%', left:'70%', size:18, delay:'1.5s', dur:'7.5s'},
+    {top:'2%', left:'45%', size:14, delay:'.3s', dur:'8s'},
+    {top:'50%', left:'50%', size:12, delay:'2.6s', dur:'10s'},
+  ];
+
+  heartPositions.forEach(p=>{
+    const div = document.createElement('div');
+    div.className = 'heart';
+    div.style.top = p.top;
+    div.style.left = p.left;
+    div.style.width = p.size + 'px';
+    div.style.height = (p.size*0.9) + 'px';
+    div.style.animationDelay = p.delay;
+    div.style.animationDuration = p.dur;
+    div.innerHTML = heartSVG(p.size, 1);
+    heartField.appendChild(div);
+  });
+
+  // ---------- sparkles ----------
+  function spawnSparkle(){
+    const s = document.createElement('div');
+    s.className = 'sparkle';
+    s.style.top = (Math.random()*90+3) + '%';
+    s.style.left = (Math.random()*90+3) + '%';
+    s.style.animationDuration = (1.8 + Math.random()*1.6) + 's';
+    heartField.appendChild(s);
+    setTimeout(()=> s.remove(), 3600);
+  }
+  setInterval(spawnSparkle, 550);
+</script>
+
+</body>
+</html>
